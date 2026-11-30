@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="portfolio">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Storage Sync: Problems I Faced and Lessons Learned</title>
+
+  <link rel="stylesheet" crossorigin href="/assets/styles-CCuBZ8T0.css">
+</head>
+<body>
+
+<h1>Cloud Storage Sync Problems </h1>
+
+<h2>1. OS/hardware deprecation</h2>
+<p>My cloud client adopted Apple’s newer File Provider API and dropped support for older macOS versions. Buying a new Mac just to sync files wasn’t feasible, so I had to switch to Windows. And switching was not a mere installation of the cloud client on Windows: I also had to transfer all my files and find Windows equivalents for various Mac software.</p>
+
+<h2>2. Proprietary docs (.gdoc/.gsheet) causing data loss</h2>
+<p>When I moved from Google Drive to another cloud client, my local <code>.gdoc</code> files were transferred and then deleted from Google Drive. These files are only web shortcuts, not actual documents, so the new client didn’t recognize them and they became useless. By the time I realized it, it was too late. Dropbox, however, does handle this issue by not allowing transfers of its native files.</p>
+
+<h2>3. Slowdown with large storage or high file counts</h2>
+<p>Cloud companies advertise huge storage but downplay the drawbacks. Sync clients struggle with file count (metadata indexing), not just total size. Even 200,000+ lightweight files can slow uploads badly. A job that once took 1 day can stretch to 7–10 days or more.</p>
+
+<h2>4. Software corruption and stuck syncs</h2>
+<p>My Dropbox desktop app got stuck, and I could neither continue with it nor switch away. I put new files into an existing folder, and it showed “indexing…” indefinitely. The files neither uploaded nor could be downloaded.</p>
+
+<h2>5. Online migration software is not always reliable</h2>
+<p>Moving gigabytes of data can take days and often fails midway, forcing you to start over. Fees may still be charged, and there are often no good alternatives for migration help.</p>
+
+<h2>6. The stress</h2>
+<ul>
+  <li>Securing years of accumulated data, plus new files piling up daily</li>
+  <li>Downloading everything, finding space, and buying an external drive</li>
+  <li>Paying for a migration service while still paying the current subscription</li>
+  <li>Fear of data loss during test uploads and downloads, a coincidental hard drive failure, or mistakes when selecting files to transfer</li>
+</ul>
+
+<h2>7. Mac packages (.clip, .pages) stored as 0 bytes</h2>
+<p>Cloud sync sometimes doesn’t recognize certain files and converts them into 0-byte files.</p>
+
+<h2>8. Broken lifetime retention</h2>
+<p>“Lifetime” retention isn’t always true. After about 2 years, I was asked to remove my data. When I didn’t, all of it was deleted.</p>
+
+<h2>9. Huge space becomes a habit (and a curse)</h2>
+<p>Large storage encourages digital hoarding. Once you hold more files than you can manage, sorting, downloading, or moving them becomes a nightmare, locking you into subscription fees indefinitely.</p>
+
+<h2>10. Moving or renaming large folders can get messy</h2>
+<p>Moving or renaming large folders can leave duplicates, or even worse, linked duplicates. When you cut and paste a large folder to a new location, the move often appears successful. But the sync client may keep showing the old folder, sometimes with a few failed files left in it.</p>
+<p>These folders can end up existing in both places as linked duplicates. Any change or deletion in one is reflected in the other. If you delete files from the old folder thinking they’re just duplicates, the same files will be deleted from the new folder too.</p>
+
+<h2>11. Changes during an active sync of many files</h2>
+<p>Changing something during an active sync of a large folder can trigger race conditions. These create duplicate “Conflicted Copy” folders.</p>
+
+<h2>Tips</h2>
+<ul>
+  <li><strong>Use the recycle bin and version history.</strong> Cloud trash and web version history (like Dropbox Rewind) are often the only way to recover from a sync collision.</li>
+  <li><strong>Keep external backups.</strong> Back up all your data to external drives and sync them regularly.</li>
+</ul>
+
+</body>
+</html>
